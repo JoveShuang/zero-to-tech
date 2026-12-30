@@ -1,3 +1,5 @@
+import os
+from dotenv import load_dotenv
 import uuid
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,13 +9,19 @@ from snownlp import SnowNLP
 from storage import save_record, get_history, init_db
 from datetime import datetime, timezone
 
+load_dotenv()                        # ← 读同目录下的 .env
+
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS").split(",")
+
+print(ALLOWED_ORIGINS)
+
 init_db()
 
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
     allow_credentials=True,
