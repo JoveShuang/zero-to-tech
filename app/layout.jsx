@@ -6,18 +6,18 @@
 // 注意：导航条 Nav 不在这儿，它在每一页的 hero 里（HomeView / TextLabView 各放一份），
 // 这样整页布局和 4.4 完全一致。
 
-import "../css/reset.css";
-import "../css/variables.css";
-import "../css/layout.css";
-import "../css/hero.css";
-import "../css/nav.css";
-import "../css/cards.css";
-import "../css/lab.css";
-import "../css/responsive.css";
+import '../css/reset.css';
+import '../css/variables.css';
+import '../css/layout.css';
+import '../css/hero.css';
+import '../css/nav.css';
+import '../css/cards.css';
+import '../css/lab.css';
+import '../css/responsive.css';
 
 export const metadata = {
-  title: "zero to tech",
-  description: "个人主页 + 文字实验室",
+  title: 'zero to tech',
+  description: '个人主页 + 文字实验室',
 };
 
 export default function RootLayout({ children }) {
@@ -29,6 +29,19 @@ export default function RootLayout({ children }) {
             <main className="page-content">{children}</main>
           </div>
         </div>
+        {/* Google tag (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-XXXXXXXXXX');
+          `}
+        </Script>
       </body>
     </html>
   );
